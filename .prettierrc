@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/prettierrc",
+  "semi": true,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "printWidth": 80,
+  "plugins": ["prettier-plugin-prisma"],
+  "overrides": [
+    { "files": "*.prisma", "options": { "parser": "prisma" } },
+    { "files": ["*.ts", "*.tsx"], "options": { "parser": "typescript" } }
+  ]
+}

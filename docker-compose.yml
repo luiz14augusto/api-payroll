@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:14-alpine
+    container_name: payroll-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+    ports:
+      - '5432:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-app}',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api-payroll:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: payroll-api
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - ./.env.docker
+    ports:
+      - '3001:3001'
+    restart: unless-stopped
+
+volumes:
+  db_data:
