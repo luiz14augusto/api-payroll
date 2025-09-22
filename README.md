@@ -37,11 +37,3 @@ TypeScript, Prisma ORM, JWT Authentication and Docker-based local development.
 
 - **Node.js ≥ 20** and **npm**
 - **Docker & Docker Compose**
-
-### 1️⃣ Clone and install
-
-```bash
-git clone https://github.com/<your-github-user>/deel-payroll-api.git
-cd deel-payroll-api
-npm install
-```
